@@ -643,6 +643,19 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
 .jp-photo.tall { background: var(--panel); }
 .biz .note, .jp-cta { border-radius: 2px; }
 .div-head h3, .biz h4 { font-weight: 700; letter-spacing: -0.02em; }
+
+/* hero band: deep teal with a strip of real property photos */
+.hero-band { background: var(--board); color: #fff; padding-bottom: clamp(28px, 4vw, 48px); }
+.hero-band .hero h1 { color: #fff; }
+.hero-band .lede { color: #D5E0E3; }
+.hero-band .fine { color: var(--board-dim); }
+.hero-band .hero .board { border-top-color: rgba(255,255,255,.6); color: #fff; }
+.hero-band .hero .board-head .lab, .hero-band .hero .b-items, .hero-band .hero .b-arrow { color: var(--board-dim); }
+.hero-band .hero .board li a { border-top-color: var(--board-line); }
+.hero-band .hero .board li a:hover { background: rgba(255,255,255,.07); }
+.hero-photos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.hero-photos img { display: block; width: 100%; height: clamp(120px, 18vw, 220px); object-fit: cover; object-position: center 25%; border-radius: 2px; filter: saturate(.9); }
+@media (max-width: 760px) { .hero-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hero-photos img:nth-child(n+4) { display: none; } .hero-photos img { height: 110px; } }
 </style>
 
 <header class="top" id="top">
@@ -664,6 +677,7 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
 </header>
 
 <main>
+  <div class="hero-band">
   <section class="in hero" aria-labelledby="hero-title">
     <div>
       <h1 id="hero-title">빌딩, 그리고<br>그 너머.</h1>
@@ -700,6 +714,8 @@ h2 { font-weight: 700; letter-spacing: -0.02em; }
       </ul>
     </aside>
   </section>
+    <div class="in hero-photos" aria-hidden="true"><img src="img/building-tokyo.jpg" alt="" loading="eager" width="900" height="500"><img src="img/onsen-ryokan.jpg" alt="" loading="eager" width="900" height="500"><img src="img/hotel-new.jpg" alt="" loading="eager" width="900" height="500"><img src="img/resort-ski.jpg" alt="" loading="eager" width="900" height="500"><img src="img/apartment-new.jpg" alt="" loading="eager" width="900" height="500"></div>
+  </div>
 
   <section class="in sec" id="business" aria-labelledby="biz-title">
     <div class="sec-head">
