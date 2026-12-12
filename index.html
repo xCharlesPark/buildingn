@@ -310,7 +310,7 @@ h2 {
 .learn li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 7px; background: var(--accent); }
 
 /* Okinawa band */
-.why { grid-column: 1 / -1; padding-top: 40px; border-top: 1px solid var(--board-line); display: grid; gap: 36px; min-width: 0; }
+.why { grid-column: 1 / -1; padding-top: 40px; border-top: 1px solid var(--board-line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; min-width: 0; }
 .scene { width: 100%; height: auto; display: block; border-radius: 4px; background: var(--board); border: 1px solid var(--board-line); }
 .scene .sun { fill: var(--sun); }
 .scene .isl { fill: var(--board-line); }
