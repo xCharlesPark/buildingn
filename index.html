@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>빌딩앤그룹</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
 /* Layout concept: the hero is a building-lobby directory board (one row per division).
    Below it the page reads like a floor plan: one row per division with two businesses each,
@@ -603,6 +603,46 @@ html { scroll-padding-top: 76px; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ===== Design pass: plain real-estate-office look (single accent, no clip-art, flat cards) ===== */
+:root {
+  --bg: #FFFFFF; --panel: #F5F5F2; --warm: #F6F4EF; --ink: #1B1F23; --ink-2: #5A6068; --accent: #1F4D5C;
+  --line: #E4E4E0; --line-warm: #E4E0D6; --chip-bg: #F0F0EC;
+  --board: #16303A; --board-line: #2B4753; --board-dim: #B8C7CC; --board-hover: rgba(255,255,255,.07);
+  --display: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --text: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101417; --panel: #171C20; --warm: #151A1D; --ink: #ECEFF1; --ink-2: #A9B2B8; --accent: #8EC3D1;
+  --line: #262D32; --line-warm: #2B3238; --chip-bg: #1C2328; --board: #1B2D35; --board-line: #2F4651; } }
+:root[data-theme="dark"] {
+  --bg: #101417; --panel: #171C20; --warm: #151A1D; --ink: #ECEFF1; --ink-2: #A9B2B8; --accent: #8EC3D1;
+  --line: #262D32; --line-warm: #2B3238; --chip-bg: #1C2328; --board: #1B2D35; --board-line: #2F4651; }
+body { font-weight: 400; }
+h2 { font-weight: 700; letter-spacing: -0.02em; }
+.bd { font-weight: 800; letter-spacing: -0.02em; }
+.hero h1 { font-weight: 700; letter-spacing: -0.03em; }
+.chip, .jp-tag, .flow .tag { border-width: 1px; background: transparent; font-weight: 500; }
+/* hero: plain list instead of a dark directory board */
+.hero .board { background: transparent; color: var(--ink); border-radius: 0; border-top: 2px solid var(--ink); }
+.hero .board-head { padding: 18px 0 14px; }
+.hero .board-head .bd { font-size: 28px; }
+.hero .board-head .lab { color: var(--ink-2); font: 500 14px/1.5 var(--text); letter-spacing: 0; }
+.hero .board li a { padding: 18px 0; border-top: 1px solid var(--line); }
+.hero .board li a:hover { background: var(--panel); }
+.hero .b-name { font-weight: 700; }
+.hero .b-items, .hero .b-arrow { color: var(--ink-2); }
+/* no clip-art illustrations */
+#business .bpic, #settle .bpic, #choice .bpic, .scene, .pic { display: none; }
+.band .scene, .band .pic { display: none; }
+/* Japan cards: flat, photo cards keep photo; others show a plain grey block with the stamp */
+.jp-card { border: 1px solid var(--line); border-top: 1px solid var(--line); border-radius: 2px; background: var(--bg); }
+.jp-pic > *:not(.stamp):not(.bg) { display: none; }
+.jp-pic .bg { fill: var(--panel); }
+.jp-pic { border-bottom: 1px solid var(--line); }
+.jp-photo.tall { background: var(--panel); }
+.biz .note, .jp-cta { border-radius: 2px; }
+.div-head h3, .biz h4 { font-weight: 700; letter-spacing: -0.02em; }
 </style>
 
 <header class="top" id="top">
