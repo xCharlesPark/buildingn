@@ -294,10 +294,10 @@ html { scroll-padding-top: 76px; }
   gap: clamp(32px, 5vw, 72px);
   align-items: start;
 }
-.steps { counter-reset: step; }
+.steps { counter-reset: step; list-style: none; padding: 0; }
 .steps li { position: relative; padding: 22px 0 22px 64px; border-top: 1px solid var(--line); counter-increment: step; }
 .steps li:last-child { border-bottom: 1px solid var(--line); }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: 16px; font: 900 40px/1 var(--display); color: var(--accent); }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 16px; font: 800 36px/1 var(--display); color: var(--accent); }
 .steps h3 { font-size: 20px; line-height: 1.4; font-weight: 700; }
 .steps p { margin-top: 6px; font-size: 15px; color: var(--ink-2); }
 .steps .who { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--accent); }
